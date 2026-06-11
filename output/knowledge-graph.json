@@ -1,0 +1,312 @@
+{
+  "nodes": [
+    {
+      "id": "buyer-tenant",
+      "type": "Actor",
+      "label": "Người mua/thuê nhà",
+      "confidence": 1
+    },
+    {
+      "id": "seller-landlord",
+      "type": "Actor",
+      "label": "Chủ nhà/Người bán",
+      "confidence": 1
+    },
+    {
+      "id": "broker",
+      "type": "Actor",
+      "label": "Môi giới bất động sản (Broker)",
+      "confidence": 1
+    },
+    {
+      "id": "admin-manager",
+      "type": "Actor",
+      "label": "Ban quản lý/Admin hệ thống",
+      "confidence": 1
+    },
+    {
+      "id": "F01Status",
+      "type": "Feature",
+      "label": "Tìm kiếm và Lọc bất động sản thông minh (AI Search)",
+      "confidence": 1
+    },
+    {
+      "id": "F02MapSearch",
+      "type": "Feature",
+      "label": "Tìm kiếm theo bản đồ (Khoanh vùng khu vực)",
+      "confidence": 1
+    },
+    {
+      "id": "F03PostListing",
+      "type": "Feature",
+      "label": "Đăng tin rao bán/cho thuê bất động sản",
+      "confidence": 1
+    },
+    {
+      "id": "F04Verification",
+      "type": "Feature",
+      "label": "Xác thực tin đăng (Verified Listings)",
+      "confidence": 1
+    },
+    {
+      "id": "F05AIInsight",
+      "type": "Feature",
+      "label": "Phân tích bất động sản bằng AI (AI Insight)",
+      "confidence": 1
+    },
+    {
+      "id": "F06BrokerRanking",
+      "type": "Feature",
+      "label": "Hệ thống xếp hạng môi giới (MOSO Score)",
+      "confidence": 1
+    },
+    {
+      "id": "F07LoanCalculator",
+      "type": "Feature",
+      "label": "Công cụ ước tính khoản vay thế chấp",
+      "confidence": 1
+    },
+    {
+      "id": "F08ProjectHub",
+      "type": "Feature",
+      "label": "Quản lý và Tìm kiếm Kho dự án BĐS",
+      "confidence": 1
+    },
+    {
+      "id": "F09DemandMatching",
+      "type": "Feature",
+      "label": "Đăng tin và Kết nối nhu cầu cộng đồng (Social Feed)",
+      "confidence": 1
+    },
+    {
+      "id": "F10MobileApp",
+      "type": "Feature",
+      "label": "Ứng dụng di động (iOS & Android)",
+      "confidence": 1
+    },
+    {
+      "id": "M01ListingService",
+      "type": "Module",
+      "label": "Listing & Search Service",
+      "confidence": 1,
+      "inferred": false
+    },
+    {
+      "id": "M02MapService",
+      "type": "Module",
+      "label": "Geospatial & Map Service",
+      "confidence": 1,
+      "inferred": false
+    },
+    {
+      "id": "M03IdentityService",
+      "type": "Module",
+      "label": "Identity & Reputation Service (MOSO Score)",
+      "confidence": 0.5,
+      "inferred": true
+    },
+    {
+      "id": "M04AdminModule",
+      "type": "Module",
+      "label": "Verification & Content Moderation",
+      "confidence": 0.5,
+      "inferred": true
+    },
+    {
+      "id": "M05AIValuationEngine",
+      "type": "Module",
+      "label": "AI Analytics & Valuation Engine",
+      "confidence": 1,
+      "inferred": false
+    },
+    {
+      "id": "M06FinanceModule",
+      "type": "Module",
+      "label": "Mortgage & Finance Calculator",
+      "confidence": 1,
+      "inferred": false
+    },
+    {
+      "id": "E01Listing",
+      "type": "DataEntity",
+      "label": "Tin đăng (Listing)",
+      "confidence": 1
+    },
+    {
+      "id": "E02User",
+      "type": "DataEntity",
+      "label": "Người dùng (User/Broker)",
+      "confidence": 1
+    },
+    {
+      "id": "E03Project",
+      "type": "DataEntity",
+      "label": "Dự án (Project)",
+      "confidence": 1
+    },
+    {
+      "id": "E04ValuationData",
+      "type": "DataEntity",
+      "label": "Dữ liệu định giá AI (Valuation)",
+      "confidence": 0.5
+    },
+    {
+      "id": "EXT01GoogleMaps",
+      "type": "ExternalSystem",
+      "label": "Google Maps Platform API",
+      "confidence": 0.5
+    },
+    {
+      "id": "EXT02BankAPI",
+      "type": "ExternalSystem",
+      "label": "Hệ thống Ngân hàng/Tài chính đối tác",
+      "confidence": 0.5
+    },
+    {
+      "id": "NFR-01",
+      "type": "NFR",
+      "label": "Trust: Độ tin cậy: Hệ thống phải đảm bảo 100% t",
+      "confidence": 1
+    },
+    {
+      "id": "NFR-02",
+      "type": "NFR",
+      "label": "Security: Bảo mật: Thông tin cá nhân của người đăn",
+      "confidence": 1
+    },
+    {
+      "id": "NFR-03",
+      "type": "NFR",
+      "label": "Usability: Tính đa nền tảng: Hệ thống phải hoạt độn",
+      "confidence": 1
+    },
+    {
+      "id": "NFR-04",
+      "type": "NFR",
+      "label": "Performance: Hiệu năng: Thời gian phản hồi cho các tr",
+      "confidence": 0.9
+    }
+  ],
+  "edges": [
+    {
+      "source": "buyer-tenant",
+      "target": "F01Status",
+      "rel": "USES"
+    },
+    {
+      "source": "buyer-tenant",
+      "target": "F02MapSearch",
+      "rel": "USES"
+    },
+    {
+      "source": "seller-landlord",
+      "target": "F03PostListing",
+      "rel": "USES"
+    },
+    {
+      "source": "admin-manager",
+      "target": "F04Verification",
+      "rel": "USES"
+    },
+    {
+      "source": "buyer-tenant",
+      "target": "F05AIInsight",
+      "rel": "USES"
+    },
+    {
+      "source": "broker",
+      "target": "F06BrokerRanking",
+      "rel": "USES"
+    },
+    {
+      "source": "buyer-tenant",
+      "target": "F07LoanCalculator",
+      "rel": "USES"
+    },
+    {
+      "source": "broker",
+      "target": "F08ProjectHub",
+      "rel": "USES"
+    },
+    {
+      "source": "buyer-tenant",
+      "target": "F09DemandMatching",
+      "rel": "USES"
+    },
+    {
+      "source": "broker",
+      "target": "F10MobileApp",
+      "rel": "USES"
+    },
+    {
+      "source": "F01Status",
+      "target": "M01ListingService",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F02MapSearch",
+      "target": "M02MapService",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F03PostListing",
+      "target": "M01ListingService",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F04Verification",
+      "target": "M04AdminModule",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F05AIInsight",
+      "target": "M05AIValuationEngine",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F06BrokerRanking",
+      "target": "M03IdentityService",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F07LoanCalculator",
+      "target": "M06FinanceModule",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "M01ListingService",
+      "target": "E01Listing",
+      "rel": "MANAGES"
+    },
+    {
+      "source": "M03IdentityService",
+      "target": "E02User",
+      "rel": "MANAGES"
+    },
+    {
+      "source": "M05AIValuationEngine",
+      "target": "E04ValuationData",
+      "rel": "MANAGES"
+    },
+    {
+      "source": "E02User",
+      "target": "E01Listing",
+      "rel": "RELATES_TO"
+    },
+    {
+      "source": "E01Listing",
+      "target": "E03Project",
+      "rel": "RELATES_TO"
+    },
+    {
+      "source": "M02MapService",
+      "target": "EXT01GoogleMaps",
+      "rel": "INTEGRATES"
+    },
+    {
+      "source": "M06FinanceModule",
+      "target": "EXT02BankAPI",
+      "rel": "INTEGRATES"
+    }
+  ]
+}

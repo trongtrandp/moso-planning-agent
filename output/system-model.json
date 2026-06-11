@@ -1,0 +1,854 @@
+{
+  "meta": {
+    "target": "https://moso.vn",
+    "generatedAt": "2026-06-11T04:10:15.878Z",
+    "pagesCrawled": 11
+  },
+  "actors": [
+    {
+      "id": "buyer-tenant",
+      "name": "Người mua/thuê nhà",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/",
+          "snippet": "Quyền lợi người mua - thuê"
+        },
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/mua-ban-nha-dat",
+          "snippet": "Hãy khoanh vùng những khu vực mà bạn muốn mua nhà"
+        }
+      ]
+    },
+    {
+      "id": "seller-landlord",
+      "name": "Chủ nhà/Người bán",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/",
+          "snippet": "Quyền lợi chủ nhà"
+        },
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/chinh-sach-bao-mat",
+          "snippet": "Đối với Người đăng tin: Moso.vn thu thập các thông tin về: Họ và tên... thông tin về bất động sản của người bán"
+        }
+      ]
+    },
+    {
+      "id": "broker",
+      "name": "Môi giới bất động sản (Broker)",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/moi-gioi-nha-dat",
+          "snippet": "Trở thành môi giới... Đăng ký tài khoản Môi Giới"
+        },
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/moi-gioi-nha-dat",
+          "snippet": "MOSO Score là điểm tổng kết sức mạnh của môi giới"
+        }
+      ]
+    },
+    {
+      "id": "admin-manager",
+      "name": "Ban quản lý/Admin hệ thống",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/chinh-sach-bao-mat",
+          "snippet": "Quyền và trách nhiệm của Ban quản lý website Moso.vn"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F01Status",
+      "name": "Tìm kiếm và Lọc bất động sản thông minh (AI Search)",
+      "actors": [
+        "buyer-tenant",
+        "broker"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/",
+          "snippet": "Tìm Nhà Thấy Địa Chỉ & Giá... Nhập địa chỉ hoặc khu vực tìm kiếm"
+        }
+      ]
+    },
+    {
+      "id": "F02MapSearch",
+      "name": "Tìm kiếm theo bản đồ (Khoanh vùng khu vực)",
+      "actors": [
+        "buyer-tenant"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/mua-ban-nha-dat",
+          "snippet": "Hãy khoanh vùng những khu vực mà bạn muốn mua nhà... Khoanh vùng"
+        }
+      ]
+    },
+    {
+      "id": "F03PostListing",
+      "name": "Đăng tin rao bán/cho thuê bất động sản",
+      "actors": [
+        "seller-landlord",
+        "broker"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/quyen-loi-moi-gioi",
+          "snippet": "Đăng tin miễn phí – Nhận 100% hoa hồng... Đăng tin ngay"
+        }
+      ]
+    },
+    {
+      "id": "F04Verification",
+      "name": "Xác thực tin đăng (Verified Listings)",
+      "actors": [
+        "admin-manager"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/quyen-loi-moi-gioi",
+          "snippet": "MOSO cam kết tất cả tin đăng đều được xác thực theo tiêu chuẩn 'nhà thật – giá thật – địa chỉ thật'"
+        }
+      ]
+    },
+    {
+      "id": "F05AIInsight",
+      "name": "Phân tích bất động sản bằng AI (AI Insight)",
+      "actors": [
+        "buyer-tenant"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+          "snippet": "Tổng Quan Thông Minh (AI Insight)... Thanh khoản: Rất tốt... Nhu cầu: Sức hút lớn"
+        }
+      ]
+    },
+    {
+      "id": "F06BrokerRanking",
+      "name": "Hệ thống xếp hạng môi giới (MOSO Score)",
+      "actors": [
+        "broker"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/moi-gioi-nha-dat",
+          "snippet": "MOSO Score là điểm tổng kết sức mạnh của môi giới... Hoạt động (40%), Chất lượng (30%), Niềm tin (20%), Đóng góp (10%)"
+        }
+      ]
+    },
+    {
+      "id": "F07LoanCalculator",
+      "name": "Công cụ ước tính khoản vay thế chấp",
+      "actors": [
+        "buyer-tenant"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+          "snippet": "Ước tính khoản vay... Trả hàng hàng tháng từ... Tỷ lệ vay 50%... Lãi suất/năm 3%"
+        }
+      ]
+    },
+    {
+      "id": "F08ProjectHub",
+      "name": "Quản lý và Tìm kiếm Kho dự án BĐS",
+      "actors": [
+        "buyer-tenant",
+        "broker"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/tim-kiem-du-an",
+          "snippet": "Kho dự án nổi bật... Đang mở bán... Đang nhận booking... 298 dự án"
+        }
+      ]
+    },
+    {
+      "id": "F09DemandMatching",
+      "name": "Đăng tin và Kết nối nhu cầu cộng đồng (Social Feed)",
+      "actors": [
+        "buyer-tenant",
+        "seller-landlord"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/",
+          "snippet": "Khám phá nhu cầu mua, bán, thuê mới nhất từ cộng đồng... Tạo nhu cầu"
+        }
+      ]
+    },
+    {
+      "id": "F10MobileApp",
+      "name": "Ứng dụng di động (iOS & Android)",
+      "actors": [
+        "buyer-tenant",
+        "broker"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/tai-ung-dung",
+          "snippet": "Quét mã QR phù hợp với thiết bị của bạn... iPhone... Android"
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01ListingService",
+      "name": "Listing & Search Service",
+      "visibility": "observed",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/mua-ban-nha-dat",
+          "snippet": "Tìm kiếm và đăng tin bất động sản"
+        }
+      ]
+    },
+    {
+      "id": "M02MapService",
+      "name": "Geospatial & Map Service",
+      "visibility": "observed",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/mua-ban-nha-dat",
+          "snippet": "Khoanh vùng khu vực tìm kiếm trên bản đồ"
+        }
+      ]
+    },
+    {
+      "id": "M03IdentityService",
+      "name": "Identity & Reputation Service (MOSO Score)",
+      "visibility": "inferred",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Cần hệ thống quản lý tài khoản, phân quyền và tính điểm MOSO Score cho môi giới.",
+          "signals": [
+            "F06BrokerRanking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04AdminModule",
+      "name": "Verification & Content Moderation",
+      "visibility": "inferred",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Cần module để admin phê duyệt và xác thực tin đăng 'nhà thật'.",
+          "signals": [
+            "F04Verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M05AIValuationEngine",
+      "name": "AI Analytics & Valuation Engine",
+      "visibility": "observed",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+          "snippet": "Tổng Quan Thông Minh (AI Insight)"
+        }
+      ]
+    },
+    {
+      "id": "M06FinanceModule",
+      "name": "Mortgage & Finance Calculator",
+      "visibility": "observed",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+          "snippet": "Ước tính khoản vay"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "E01Listing",
+      "name": "Tin đăng (Listing)",
+      "fields": [
+        "id",
+        "title",
+        "address",
+        "price",
+        "area",
+        "status_verified"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/chinh-sach-bao-mat",
+          "snippet": "thông tin về bất động sản của người bán"
+        }
+      ]
+    },
+    {
+      "id": "E02User",
+      "name": "Người dùng (User/Broker)",
+      "fields": [
+        "id",
+        "name",
+        "phone",
+        "email",
+        "role",
+        "moso_score"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/chinh-sach-bao-mat",
+          "snippet": "Họ và tên... thông tin về người bán"
+        }
+      ]
+    },
+    {
+      "id": "E03Project",
+      "name": "Dự án (Project)",
+      "fields": [
+        "id",
+        "project_name",
+        "location",
+        "developer",
+        "status"
+      ],
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/tim-kiem-du-an",
+          "snippet": "Kho dự án nổi bật... 298 dự án"
+        }
+      ]
+    },
+    {
+      "id": "E04ValuationData",
+      "name": "Dữ liệu định giá AI (Valuation)",
+      "fields": [
+        "listing_id",
+        "liquidity_score",
+        "demand_level",
+        "market_trend"
+      ],
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Dữ liệu cần thiết để AI phân tích thanh khoản và nhu cầu."
+        }
+      ]
+    }
+  ],
+  "externalSystems": [
+    {
+      "id": "EXT01GoogleMaps",
+      "name": "Google Maps Platform API",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Tính năng tìm kiếm theo bản đồ và khoanh vùng yêu cầu dịch vụ bản đồ chuyên nghiệp."
+        }
+      ]
+    },
+    {
+      "id": "EXT02BankAPI",
+      "name": "Hệ thống Ngân hàng/Tài chính đối tác",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Công cụ tính khoản vay cần cập nhật lãi suất từ các ngân hàng đối tác."
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "functional": [
+      {
+        "id": "FR-01",
+        "statement": "Hệ thống cho phép người dùng tìm kiếm bất động sản theo từ khóa địa chỉ, khu vực và lọc theo các tiêu chí chi tiết như loại hình, mức giá, diện tích, số phòng ngủ.",
+        "feature": "F01Status",
+        "actors": [
+          "buyer-tenant",
+          "broker"
+        ],
+        "priority": "must",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/",
+            "snippet": "Tìm Nhà Thấy Địa Chỉ & Giá... Nhập địa chỉ hoặc khu vực tìm kiếm"
+          }
+        ]
+      },
+      {
+        "id": "FR-02",
+        "statement": "Hệ thống cung cấp công cụ bản đồ cho phép người dùng khoanh vùng khu vực địa lý cụ thể để tìm kiếm các bất động sản trong vùng đó.",
+        "feature": "F02MapSearch",
+        "actors": [
+          "buyer-tenant"
+        ],
+        "priority": "should",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/mua-ban-nha-dat",
+            "snippet": "Hãy khoanh vùng những khu vực mà bạn muốn mua nhà... Khoanh vùng"
+          }
+        ]
+      },
+      {
+        "id": "FR-03",
+        "statement": "Hệ thống cho phép người bán và môi giới đăng tin rao bán hoặc cho thuê bất động sản với đầy đủ thông tin mô tả và hình ảnh.",
+        "feature": "F03PostListing",
+        "actors": [
+          "seller-landlord",
+          "broker"
+        ],
+        "priority": "must",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/quyen-loi-moi-gioi",
+            "snippet": "Đăng tin miễn phí – Nhận 100% hoa hồng... Đăng tin ngay"
+          }
+        ]
+      },
+      {
+        "id": "FR-04",
+        "statement": "Hệ thống phải có quy trình kiểm duyệt và đánh dấu 'Tin xác thực' cho các bất động sản đảm bảo tiêu chí nhà thật, giá thật và địa chỉ thật.",
+        "feature": "F04Verification",
+        "actors": [
+          "admin-manager"
+        ],
+        "priority": "must",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/quyen-loi-moi-gioi",
+            "snippet": "MOSO cam kết tất cả tin đăng đều được xác thực theo tiêu chuẩn 'nhà thật – giá thật – địa chỉ thật'"
+          }
+        ]
+      },
+      {
+        "id": "FR-05",
+        "statement": "Hệ thống sử dụng AI để phân tích và cung cấp thông tin chuyên sâu về bất động sản như tính thanh khoản, mức độ nhu cầu thị trường.",
+        "feature": "F05AIInsight",
+        "actors": [
+          "buyer-tenant"
+        ],
+        "priority": "should",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+            "snippet": "Tổng Quan Thông Minh (AI Insight)... Thanh khoản: Rất tốt... Nhu cầu: Sức hút lớn"
+          }
+        ]
+      },
+      {
+        "id": "FR-06",
+        "statement": "Hệ thống tự động tính toán và hiển thị điểm MOSO Score để xếp hạng uy tín của môi giới dựa trên hoạt động và chất lượng tin đăng.",
+        "feature": "F06BrokerRanking",
+        "actors": [
+          "broker"
+        ],
+        "priority": "should",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/moi-gioi-nha-dat",
+            "snippet": "MOSO Score là điểm tổng kết sức mạnh của môi giới... Hoạt động (40%), Chất lượng (30%), Niềm tin (20%), Đóng góp (10%)"
+          }
+        ]
+      },
+      {
+        "id": "FR-07",
+        "statement": "Hệ thống cung cấp công cụ tính toán khoản vay thế chấp giúp người mua ước tính số tiền trả hàng tháng dựa trên lãi suất và tỷ lệ vay.",
+        "feature": "F07LoanCalculator",
+        "actors": [
+          "buyer-tenant"
+        ],
+        "priority": "could",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+            "snippet": "Ước tính khoản vay... Trả hàng hàng tháng từ... Tỷ lệ vay 50%... Lãi suất/năm 3%"
+          }
+        ]
+      },
+      {
+        "id": "FR-08",
+        "statement": "Hệ thống cho phép người dùng đăng tin nhu cầu (mua/thuê) và kết nối trực tiếp với các nguồn cung phù hợp trên bảng tin cộng đồng.",
+        "feature": "F09DemandMatching",
+        "actors": [
+          "buyer-tenant",
+          "seller-landlord"
+        ],
+        "priority": "should",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/",
+            "snippet": "Khám phá nhu cầu mua, bán, thuê mới nhất từ cộng đồng... Tạo nhu cầu"
+          }
+        ]
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "category": "Trust",
+        "statement": "Độ tin cậy: Hệ thống phải đảm bảo 100% tin đăng hiển thị nhãn 'Xác thực' đã qua quy trình kiểm tra thực tế về địa chỉ và giá cả để chống tin ảo.",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/quyen-loi-moi-gioi",
+            "snippet": "MOSO cam kết tất cả tin đăng đều được xác thực theo tiêu chuẩn 'nhà thật – giá thật – địa chỉ thật'"
+          }
+        ]
+      },
+      {
+        "id": "NFR-02",
+        "category": "Security",
+        "statement": "Bảo mật: Thông tin cá nhân của người đăng tin và dữ liệu bất động sản phải được bảo vệ theo chính sách bảo mật, chỉ sử dụng cho mục đích kết nối giao dịch.",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/chinh-sach-bao-mat",
+            "snippet": "Đối với Người đăng tin: Moso.vn thu thập các thông tin về: Họ và tên... thông tin về bất động sản của người bán"
+          }
+        ]
+      },
+      {
+        "id": "NFR-03",
+        "category": "Usability",
+        "statement": "Tính đa nền tảng: Hệ thống phải hoạt động mượt mà và đồng bộ dữ liệu trên cả nền tảng Web và ứng dụng di động (iOS/Android).",
+        "evidence": [
+          {
+            "kind": "observed",
+            "url": "https://moso.vn/tai-ung-dung",
+            "snippet": "Quét mã QR phù hợp với thiết bị của bạn... iPhone... Android"
+          }
+        ]
+      },
+      {
+        "id": "NFR-04",
+        "category": "Performance",
+        "statement": "Hiệu năng: Thời gian phản hồi cho các truy vấn tìm kiếm trên bản đồ và phân tích AI không được quá 3 giây.",
+        "evidence": [
+          {
+            "kind": "inferred",
+            "confidence": 0.9,
+            "reasoning": "Việc xử lý dữ liệu bản đồ (Map Search) và phân tích AI Insight đòi hỏi tốc độ phản hồi nhanh để không làm gián đoạn trải nghiệm người dùng.",
+            "signals": [
+              "F02MapSearch",
+              "F05AIInsight"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "buyer-tenant",
+      "rel": "USES",
+      "to": "F01Status",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/",
+          "snippet": "Tìm Nhà Thấy Địa Chỉ & Giá"
+        }
+      ]
+    },
+    {
+      "from": "buyer-tenant",
+      "rel": "USES",
+      "to": "F02MapSearch",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/mua-ban-nha-dat",
+          "snippet": "Hãy khoanh vùng những khu vực mà bạn muốn mua nhà"
+        }
+      ]
+    },
+    {
+      "from": "seller-landlord",
+      "rel": "USES",
+      "to": "F03PostListing",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/quyen-loi-moi-gioi",
+          "snippet": "Đăng tin ngay"
+        }
+      ]
+    },
+    {
+      "from": "admin-manager",
+      "rel": "USES",
+      "to": "F04Verification",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/quyen-loi-moi-gioi",
+          "snippet": "MOSO cam kết tất cả tin đăng đều được xác thực"
+        }
+      ]
+    },
+    {
+      "from": "buyer-tenant",
+      "rel": "USES",
+      "to": "F05AIInsight",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+          "snippet": "Tổng Quan Thông Minh (AI Insight)"
+        }
+      ]
+    },
+    {
+      "from": "broker",
+      "rel": "USES",
+      "to": "F06BrokerRanking",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/moi-gioi-nha-dat",
+          "snippet": "MOSO Score là điểm tổng kết sức mạnh của môi giới"
+        }
+      ]
+    },
+    {
+      "from": "buyer-tenant",
+      "rel": "USES",
+      "to": "F07LoanCalculator",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/ban-nha-mat-tien-bui-thi-xuan-quan-1-tphcm-8-phong-ngu-gia-78-ty",
+          "snippet": "Ước tính khoản vay"
+        }
+      ]
+    },
+    {
+      "from": "broker",
+      "rel": "USES",
+      "to": "F08ProjectHub",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/tim-kiem-du-an",
+          "snippet": "Kho dự án nổi bật"
+        }
+      ]
+    },
+    {
+      "from": "buyer-tenant",
+      "rel": "USES",
+      "to": "F09DemandMatching",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/",
+          "snippet": "Tạo nhu cầu"
+        }
+      ]
+    },
+    {
+      "from": "broker",
+      "rel": "USES",
+      "to": "F10MobileApp",
+      "evidence": [
+        {
+          "kind": "observed",
+          "url": "https://moso.vn/tai-ung-dung",
+          "snippet": "Quét mã QR phù hợp với thiết bị của bạn"
+        }
+      ]
+    },
+    {
+      "from": "F01Status",
+      "rel": "DEPENDS_ON",
+      "to": "M01ListingService",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Tính năng tìm kiếm phụ thuộc vào module quản lý tin đăng và tìm kiếm."
+        }
+      ]
+    },
+    {
+      "from": "F02MapSearch",
+      "rel": "DEPENDS_ON",
+      "to": "M02MapService",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Tìm kiếm bản đồ cần tích hợp với Google Maps."
+        }
+      ]
+    },
+    {
+      "from": "F03PostListing",
+      "rel": "DEPENDS_ON",
+      "to": "M01ListingService",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Đăng tin cần module quản lý tin đăng."
+        }
+      ]
+    },
+    {
+      "from": "F04Verification",
+      "rel": "DEPENDS_ON",
+      "to": "M04AdminModule",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Xác thực tin đăng cần module quản trị."
+        }
+      ]
+    },
+    {
+      "from": "F05AIInsight",
+      "rel": "DEPENDS_ON",
+      "to": "M05AIValuationEngine",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "AI Insight cần module phân tích dữ liệu."
+        }
+      ]
+    },
+    {
+      "from": "F06BrokerRanking",
+      "rel": "DEPENDS_ON",
+      "to": "M03IdentityService",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "MOSO Score cần module quản lý người dùng và môi giới."
+        }
+      ]
+    },
+    {
+      "from": "F07LoanCalculator",
+      "rel": "DEPENDS_ON",
+      "to": "M06FinanceModule",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Tính khoản vay cần module tài chính."
+        }
+      ]
+    },
+    {
+      "from": "M01ListingService",
+      "rel": "MANAGES",
+      "to": "E01Listing",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Module Listing quản lý thực thể Listing."
+        }
+      ]
+    },
+    {
+      "from": "M03IdentityService",
+      "rel": "MANAGES",
+      "to": "E02User",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Module Identity quản lý thực thể User."
+        }
+      ]
+    },
+    {
+      "from": "M05AIValuationEngine",
+      "rel": "MANAGES",
+      "to": "E04ValuationData",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Module AI quản lý thực thể Valuation."
+        }
+      ]
+    },
+    {
+      "from": "E02User",
+      "rel": "RELATES_TO",
+      "to": "E01Listing",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Người dùng tạo ra tin đăng."
+        }
+      ]
+    },
+    {
+      "from": "E01Listing",
+      "rel": "RELATES_TO",
+      "to": "E03Project",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Tin đăng thuộc về một dự án."
+        }
+      ]
+    },
+    {
+      "from": "M02MapService",
+      "rel": "INTEGRATES",
+      "to": "EXT01GoogleMaps",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Module Map tích hợp Google Maps API."
+        }
+      ]
+    },
+    {
+      "from": "M06FinanceModule",
+      "rel": "INTEGRATES",
+      "to": "EXT02BankAPI",
+      "evidence": [
+        {
+          "kind": "inferred",
+          "reasoning": "Module Tài chính tích hợp cổng thanh toán hoặc ngân hàng."
+        }
+      ]
+    }
+  ]
+}
