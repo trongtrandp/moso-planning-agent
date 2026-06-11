@@ -10,9 +10,16 @@ export async function architect(
 ) {
   const sys = readFileSync("prompts/architect.md", "utf8");
   const base = JSON.stringify({ observations, requirements });
-  // Vòng đầu (không feedback): dùng cache. Vòng retry: bypass cache + chèn feedback của Critic.
+  // Vòng đầu (không feedback): cache + temp 0 (ổn định). Vòng retry: bypass cache + chèn feedback + temp>0 để sinh biến thể.
   const user = feedback
     ? `${base}\n\n--- PHẢN HỒI TỪ CRITIC (vòng trước CHƯA ĐẠT, sửa đúng các điểm sau, GIỮ nguyên phần đã đúng) ---\n${feedback}`
     : base;
-  return runAgent<SystemModel>("architect", sys, user, SystemModel, /* bypassCache */ !!feedback);
+  return runAgent<SystemModel>(
+    "architect",
+    sys,
+    user,
+    SystemModel,
+    /* bypassCache */ !!feedback,
+    /* temperature */ feedback ? 0.5 : 0
+  );
 }

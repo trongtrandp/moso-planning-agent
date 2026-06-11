@@ -12,12 +12,14 @@ import { CONFIG } from "../config.js";
 
 // Gọi Gemini qua Vercel AI SDK, ép trả object đúng zod schema, cache theo `name`.
 // bypassCache=true: bỏ qua cache đọc/ghi (dùng cho các vòng retry của Architect).
+// temperature: vòng retry dùng >0 để sinh biến thể (vòng đầu để 0 → output ổn định, cache-able).
 export async function runAgent<T>(
   name: string,
   system: string,
   user: string,
   schema: ZodType<T, any, any>,
-  bypassCache = false
+  bypassCache = false,
+  temperature = 0
 ): Promise<T> {
   mkdirSync(CONFIG.paths.agents, { recursive: true });
   const cache = join(CONFIG.paths.agents, `${name}.json`);
@@ -31,6 +33,7 @@ export async function runAgent<T>(
     schema,
     system,
     prompt: user,
+    temperature,
   });
   if (!bypassCache) writeFileSync(cache, JSON.stringify(object, null, 2));
   console.log(`  ✓ ${name}`);

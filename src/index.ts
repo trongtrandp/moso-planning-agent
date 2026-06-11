@@ -38,24 +38,30 @@ const obs = await analyst(pages);
 const reqs = await pm(obs);
 
 const MAX_ROUNDS = 3;
+// Tổng "lỗ hổng" của model — càng thấp càng tốt (gồm evidence + completeness đồ thị).
+const gaps = (v: ReturnType<typeof evaluate>) =>
+  v.ungrounded +
+  v.danglingEdges +
+  v.featuresNoActor +
+  v.featuresNoModule +
+  v.entitiesNoManager +
+  Math.max(0, 80 - v.cov); // thiếu coverage cũng tính là lỗ hổng
+const fmt = (v: ReturnType<typeof evaluate>) =>
+  `cov ${v.cov}% · ungrounded ${v.ungrounded} · dangling ${v.danglingEdges} · F-noActor ${v.featuresNoActor} · F-noModule ${v.featuresNoModule} · E-noMgr ${v.entitiesNoManager} · ${v.pass ? "PASS" : "FAIL"}`;
+
 let model = await architect(obs, reqs);
 let best = model;
 let bestV = evaluate(model);
-console.log(
-  `  ↳ vòng 1: cov ${bestV.cov}% · ungrounded ${bestV.ungrounded} · dangling ${bestV.danglingEdges} · ${bestV.pass ? "PASS" : "FAIL"}`
-);
+console.log(`  ↳ vòng 1: ${fmt(bestV)}`);
 
 for (let round = 2; round <= MAX_ROUNDS && !bestV.pass; round++) {
   model = await architect(obs, reqs, bestV.feedback);
   const v = evaluate(model);
-  console.log(
-    `  ↳ vòng ${round}: cov ${v.cov}% · ungrounded ${v.ungrounded} · dangling ${v.danglingEdges} · ${v.pass ? "PASS" : "FAIL"}`
-  );
-  // Giữ bản tốt nhất: ưu tiên cov cao hơn, rồi ít dangling/ungrounded hơn.
+  console.log(`  ↳ vòng ${round}: ${fmt(v)}`);
+  // Giữ bản tốt nhất: ít lỗ hổng nhất; hòa thì chọn đồ thị dày hơn (nhiều edge hơn).
   const better =
-    v.cov > bestV.cov ||
-    (v.cov === bestV.cov &&
-      v.danglingEdges + v.ungrounded < bestV.danglingEdges + bestV.ungrounded);
+    gaps(v) < gaps(bestV) ||
+    (gaps(v) === gaps(bestV) && model.edges.length > best.edges.length);
   if (better) {
     best = model;
     bestV = v;
@@ -63,8 +69,18 @@ for (let round = 2; round <= MAX_ROUNDS && !bestV.pass; round++) {
 }
 model = best;
 console.log(
-  `  ⇒ chọn bản tốt nhất: cov ${bestV.cov}% · ${bestV.pass ? "PASS" : "FAIL (đã hết " + MAX_ROUNDS + " vòng)"}`
+  `  ⇒ chọn bản tốt nhất: ${fmt(bestV)}${bestV.pass ? "" : ` (đã hết ${MAX_ROUNDS} vòng)`}`
 );
+
+// Khi đạt PASS, ghi đè cache architect bằng bản thắng → lần chạy sau load thẳng, 0 API call.
+// (Các vòng retry chạy bypassCache nên không tự ghi; chỉ "đóng băng" bản đã đạt chuẩn ở đây.)
+if (bestV.pass) {
+  writeFileSync(
+    join(CONFIG.paths.agents, "architect.json"),
+    JSON.stringify(best, null, 2)
+  );
+  console.log("  ✓ cache architect (bản PASS)");
+}
 
 model.meta = {
   target: CONFIG.target,

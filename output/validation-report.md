@@ -8,3 +8,8 @@
 
 - Edge trỏ tới node không tồn tại: 0
 
+
+## Graph Completeness (cho Planning)
+- Feature thiếu actor (USES): 0
+- Feature thiếu module (DEPENDS_ON): 0
+- Entity thiếu module quản lý (MANAGES): 0

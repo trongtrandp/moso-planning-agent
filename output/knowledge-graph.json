@@ -85,57 +85,92 @@
       "confidence": 1
     },
     {
-      "id": "M01ListingService",
+      "id": "M01SearchService",
       "type": "Module",
-      "label": "Listing & Search Service",
+      "label": "Search & Filter Service",
       "confidence": 1,
       "inferred": false
     },
     {
       "id": "M02MapService",
       "type": "Module",
-      "label": "Geospatial & Map Service",
+      "label": "Map Integration Service",
       "confidence": 1,
       "inferred": false
     },
     {
-      "id": "M03IdentityService",
+      "id": "M03ListingManager",
       "type": "Module",
-      "label": "Identity & Reputation Service (MOSO Score)",
+      "label": "Listing Management Module",
+      "confidence": 1,
+      "inferred": false
+    },
+    {
+      "id": "M04VerificationEngine",
+      "type": "Module",
+      "label": "Verification & Audit Workflow",
       "confidence": 0.5,
       "inferred": true
     },
     {
-      "id": "M04AdminModule",
+      "id": "M05AIAnalytics",
       "type": "Module",
-      "label": "Verification & Content Moderation",
+      "label": "AI Insight & Data Analytics",
       "confidence": 0.5,
       "inferred": true
     },
     {
-      "id": "M05AIValuationEngine",
+      "id": "M06ReputationSystem",
       "type": "Module",
-      "label": "AI Analytics & Valuation Engine",
+      "label": "Broker Reputation & Scoring System",
+      "confidence": 0.5,
+      "inferred": true
+    },
+    {
+      "id": "M07FinancialTools",
+      "type": "Module",
+      "label": "Mortgage & Financial Calculator",
       "confidence": 1,
       "inferred": false
     },
     {
-      "id": "M06FinanceModule",
+      "id": "M08ProjectService",
       "type": "Module",
-      "label": "Mortgage & Finance Calculator",
+      "label": "Project Management Service",
       "confidence": 1,
       "inferred": false
+    },
+    {
+      "id": "M09SocialMatching",
+      "type": "Module",
+      "label": "Community Feed & Matching Service",
+      "confidence": 1,
+      "inferred": false
+    },
+    {
+      "id": "M10APIGateway",
+      "type": "Module",
+      "label": "Mobile API Gateway",
+      "confidence": 0.5,
+      "inferred": true
+    },
+    {
+      "id": "M11AuthService",
+      "type": "Module",
+      "label": "Identity & Access Management (IAM)",
+      "confidence": 0.5,
+      "inferred": true
     },
     {
       "id": "E01Listing",
       "type": "DataEntity",
-      "label": "Tin đăng (Listing)",
+      "label": "Tin đăng Bất động sản (Listing)",
       "confidence": 1
     },
     {
       "id": "E02User",
       "type": "DataEntity",
-      "label": "Người dùng (User/Broker)",
+      "label": "Người dùng (User)",
       "confidence": 1
     },
     {
@@ -145,10 +180,16 @@
       "confidence": 1
     },
     {
-      "id": "E04ValuationData",
+      "id": "E04DemandRequest",
       "type": "DataEntity",
-      "label": "Dữ liệu định giá AI (Valuation)",
-      "confidence": 0.5
+      "label": "Nhu cầu cộng đồng (Demand Request)",
+      "confidence": 1
+    },
+    {
+      "id": "E05MOSOScore",
+      "type": "DataEntity",
+      "label": "Điểm uy tín môi giới (MOSO Score)",
+      "confidence": 1
     },
     {
       "id": "EXT01GoogleMaps",
@@ -159,7 +200,7 @@
     {
       "id": "EXT02BankAPI",
       "type": "ExternalSystem",
-      "label": "Hệ thống Ngân hàng/Tài chính đối tác",
+      "label": "Hệ thống API Ngân hàng/Tài chính",
       "confidence": 0.5
     },
     {
@@ -184,12 +225,17 @@
       "id": "NFR-04",
       "type": "NFR",
       "label": "Performance: Hiệu năng: Thời gian phản hồi cho các tr",
-      "confidence": 0.9
+      "confidence": 0.5
     }
   ],
   "edges": [
     {
       "source": "buyer-tenant",
+      "target": "F01Status",
+      "rel": "USES"
+    },
+    {
+      "source": "broker",
       "target": "F01Status",
       "rel": "USES"
     },
@@ -200,6 +246,11 @@
     },
     {
       "source": "seller-landlord",
+      "target": "F03PostListing",
+      "rel": "USES"
+    },
+    {
+      "source": "broker",
       "target": "F03PostListing",
       "rel": "USES"
     },
@@ -224,7 +275,7 @@
       "rel": "USES"
     },
     {
-      "source": "broker",
+      "source": "buyer-tenant",
       "target": "F08ProjectHub",
       "rel": "USES"
     },
@@ -234,13 +285,18 @@
       "rel": "USES"
     },
     {
-      "source": "broker",
+      "source": "seller-landlord",
+      "target": "F09DemandMatching",
+      "rel": "USES"
+    },
+    {
+      "source": "buyer-tenant",
       "target": "F10MobileApp",
       "rel": "USES"
     },
     {
       "source": "F01Status",
-      "target": "M01ListingService",
+      "target": "M01SearchService",
       "rel": "DEPENDS_ON"
     },
     {
@@ -250,42 +306,67 @@
     },
     {
       "source": "F03PostListing",
-      "target": "M01ListingService",
+      "target": "M03ListingManager",
       "rel": "DEPENDS_ON"
     },
     {
       "source": "F04Verification",
-      "target": "M04AdminModule",
+      "target": "M04VerificationEngine",
       "rel": "DEPENDS_ON"
     },
     {
       "source": "F05AIInsight",
-      "target": "M05AIValuationEngine",
+      "target": "M05AIAnalytics",
       "rel": "DEPENDS_ON"
     },
     {
       "source": "F06BrokerRanking",
-      "target": "M03IdentityService",
+      "target": "M06ReputationSystem",
       "rel": "DEPENDS_ON"
     },
     {
       "source": "F07LoanCalculator",
-      "target": "M06FinanceModule",
+      "target": "M07FinancialTools",
       "rel": "DEPENDS_ON"
     },
     {
-      "source": "M01ListingService",
+      "source": "F08ProjectHub",
+      "target": "M08ProjectService",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F09DemandMatching",
+      "target": "M09SocialMatching",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "F10MobileApp",
+      "target": "M10APIGateway",
+      "rel": "DEPENDS_ON"
+    },
+    {
+      "source": "M03ListingManager",
       "target": "E01Listing",
       "rel": "MANAGES"
     },
     {
-      "source": "M03IdentityService",
+      "source": "M11AuthService",
       "target": "E02User",
       "rel": "MANAGES"
     },
     {
-      "source": "M05AIValuationEngine",
-      "target": "E04ValuationData",
+      "source": "M08ProjectService",
+      "target": "E03Project",
+      "rel": "MANAGES"
+    },
+    {
+      "source": "M09SocialMatching",
+      "target": "E04DemandRequest",
+      "rel": "MANAGES"
+    },
+    {
+      "source": "M06ReputationSystem",
+      "target": "E05MOSOScore",
       "rel": "MANAGES"
     },
     {
@@ -299,12 +380,22 @@
       "rel": "RELATES_TO"
     },
     {
+      "source": "E02User",
+      "target": "E04DemandRequest",
+      "rel": "RELATES_TO"
+    },
+    {
+      "source": "E02User",
+      "target": "E05MOSOScore",
+      "rel": "RELATES_TO"
+    },
+    {
       "source": "M02MapService",
       "target": "EXT01GoogleMaps",
       "rel": "INTEGRATES"
     },
     {
-      "source": "M06FinanceModule",
+      "source": "M07FinancialTools",
       "target": "EXT02BankAPI",
       "rel": "INTEGRATES"
     }
